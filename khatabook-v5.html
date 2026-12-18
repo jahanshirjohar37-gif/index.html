@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c81e2b"><title>Khatabook</title>
+<style>
+:root{--green:#0b875b;--dark:#b31724;--pale:#fdecee;--bg:#f4f5f7;--text:#1b2228;--muted:#6e7781;--line:#e5e8ec;--red:#c81e2b;--redp:#fff1f2;--brand:#c81e2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Naskh Arabic",sans-serif;padding-bottom:82px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.red{color:var(--red) !important}
+.green{color:var(--green) !important}
+header{background:var(--brand);color:#fff;padding:14px 16px 13px;border-bottom:0;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px rgba(200,30,43,.18)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.book-icon{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 2px 6px rgba(0,0,0,.15);flex-shrink:0}
+.logo{font-size:20px;font-weight:800;color:#fff;line-height:1.1}
+.tag{font-size:11px;color:rgba(255,255,255,.86);margin-top:2px}
+.head-right{display:flex;align-items:center;gap:6px}
+.sync-badge{font-size:11px;font-weight:700;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+.sync-badge.ok{background:#e7f9ee;color:#0b875b}
+.sync-badge.busy{background:#fff8e6;color:#9a5b00}
+.sync-badge.off{background:#ffe4e6;color:#b31724}
+.lang{background:#fff;color:var(--brand);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800}
+main{max-width:700px;margin:auto;padding:14px}
+.currency{display:flex;gap:8px;margin-bottom:12px}
+.currency button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 4px;color:var(--muted);font-weight:700}
+.currency button.active{background:var(--redp);border:1.5px solid var(--brand);color:var(--dark)}
+.hero{background:linear-gradient(135deg,#c81e2b,#8f111c);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 8px 20px rgba(200,30,43,.18)}
+.hero-top{display:flex;justify-content:space-between;align-items:center}.hero small{opacity:.9}.hero-amount{font-size:30px;font-weight:800;margin:8px 0 14px;direction:ltr;text-align:right}
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero-stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px}.hero-stat span{display:block;font-size:11px;opacity:.9}.hero-stat b{display:block;font-size:16px;margin-top:5px;direction:ltr;text-align:right}
+.toolbar{display:flex;gap:9px;margin:12px 0}.add{background:var(--brand);color:#fff;border-radius:12px;padding:13px 14px;font-weight:800;flex:1;box-shadow:0 4px 12px rgba(200,30,43,.2)}.report{background:#fff;border:1px solid var(--line);color:var(--dark);border-radius:12px;padding:12px 14px;font-weight:700}
+.search{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;margin-bottom:10px}
+.tabs{display:flex;background:#e9ecef;border-radius:12px;padding:4px;margin:4px 0 12px}.tabs button{flex:1;background:transparent;padding:9px 3px;border-radius:9px;color:var(--muted);font-size:13px}.tabs button.active{background:#fff;color:var(--brand);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 9px}.listhead b{font-size:17px}.listhead span{font-size:12px;color:var(--muted)}
+.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;gap:11px;margin-bottom:8px;cursor:pointer;transition:transform .08s ease}
+.person:active{transform:scale(.99)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--redp);color:var(--brand);border:1px solid #f7c7cc;display:grid;place-items:center;font-size:18px;font-weight:800;flex-shrink:0}
+.info{flex:1;min-width:0}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.amount{text-align:left;direction:ltr;font-weight:800;white-space:nowrap}.amount small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
+.empty{background:#fff;border:1px dashed #d6dce2;border-radius:14px;text-align:center;padding:28px 12px;color:var(--muted);font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3}
+.nav{background:none;color:var(--muted);font-size:11px;padding:4px}.nav strong{display:block;font-size:20px;margin-bottom:2px}.nav.active{color:var(--brand);font-weight:800}
+.view{display:none}.view.active{display:block}
+.detail-top{display:flex;justify-content:space-between;align-items:center;margin:3px 0 14px}
+.back{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 13px;font-weight:700}
+.cust-actions{display:flex;gap:6px}
+.icon-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;color:var(--text)}
+.profile{display:flex;align-items:center;gap:12px;margin-bottom:12px;background:#fff;padding:12px;border-radius:14px;border:1px solid var(--line)}.profile .avatar{width:52px;height:52px;font-size:21px}.profile h2{margin:0 0 3px;font-size:19px}.profile small{color:var(--muted)}
+.comm-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.comm-btn{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 6px;font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.comm-btn.wa{background:#e7f9ee;color:#0b875b;border-color:#bdeed2}
+.debtcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}.debtcard small{color:var(--muted)}.debtcard strong{display:block;font-size:28px;margin-top:7px;direction:ltr;text-align:right}
+.detailbuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}.detailbuttons button{padding:14px 8px;border-radius:12px;font-weight:800}.give{background:var(--brand);color:#fff}.receive{background:var(--green);color:#fff}
+.txn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.txn-info{flex:1;min-width:0}.txn-info b{display:block}.txn-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.txn-right{text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.txn-amt{direction:ltr;white-space:nowrap;font-weight:800}
+.txn-tools{display:flex;gap:5px}.txn-tools button{background:#f2f4f7;color:var(--text);border-radius:7px;padding:4px 8px;font-size:11px}.txn-tools button.del{background:var(--redp);color:var(--red)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}.panel h3{margin:0 0 12px;font-size:16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f6f7f9;border-radius:11px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;margin-top:6px;direction:ltr;text-align:right}
+.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #d7dde3;border-radius:10px;background:#fff}
+.primary{width:100%;background:var(--brand);color:#fff;border-radius:11px;padding:13px;font-weight:800}.secondary{width:100%;background:var(--redp);color:var(--dark);border-radius:10px;padding:12px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:5;align-items:flex-end;justify-content:center;padding:10px}.modal.show{display:flex}.sheet{background:#fff;border-radius:19px;width:100%;max-width:550px;padding:17px;max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheethead h2{font-size:18px;margin:0}.close{background:#f0f2f5;border-radius:9px;padding:8px 11px}
+@media(min-width:600px){.modal{align-items:center}}
+@media print{
+  body{background:#fff;padding:0}
+  header,.bottom,.detail-top,.comm-bar,.detailbuttons,.txn-tools,#home,#reports,.modal{display:none !important}
+  #detail{display:block !important}
+  .debtcard,.txn,.profile{border:1px solid #ccc;box-shadow:none}
+  .print-header{display:block !important;text-align:center;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--brand)}
+}
+.print-header{display:none}
+</style>
+<link rel="manifest" href="data:application/manifest+json,{"name":"Khatabook","short_name":"Khatabook","start_url":".","display":"standalone","background_color":"%23f4f5f7","theme_color":"%23c81e2b","icons":[{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACnklEQVR42u3bsQ2AIBRFUTawtmEBV3Uwa2pq1oCSATSE+M9N3gIkp/ohJUmSJEmSJEmSJEmSpJg9+epmuw8AAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAA8DjGgBmAJgBYAaAGQBmAJgBYAbAgt3H+en0LgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAmAUluYAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAS7BIMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBLpC+RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALgEuwQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABAAAAgAAAQAAAIAAAEAAAzXyIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAl2CQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+DcAMADMAzAAwA8AMAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAPA4xoAZgCYhQMgSZIkSZIkSZIkSZK0dwMhabpo44Fj5wAAAABJRU5ErkJggg==","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAOzElEQVR42u3WsQ2AMAxFQW9ATcMCrMpg1KlTew1o6RFGkPvSmyCScxFmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZp/dvqyHJEmjBwCSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAGAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAEAAEiSBACSJAEAAEiSBAAAIEkSAACA7rRN8+8ys2fmZgIAAAAAAJgBgAAAAAAAAMwAQAAAAAAAAGYAIAAAAAAAADMAEAAAAAAAgBkACAAAAAAAwAwABAAAAAAAYAYAAgABAACYAQAAAIAAAADMAAAAAEAAAABmAAAAACAAAAAzAAAAABAAmBkAAAAACADMDAAAAAAEAGYGAAAAAAAAAGYGAAAAAAAAAGYGAAAAAAAAAGYGAAAAAAAAAGYAIAAAAAAAADMAEAAAAAAAgBkACAAAAAAAwAwABAAAAAAAYAYAAgAAAAAAMAMAAQAAAAAAmAGAAEAAAABmAAAAACAAAAAzAAAAABAAAIAZAAAAAAgAAMAMAAAAAAQAZgYAAAAAAgAzAwAAAAABgJkBAAAAAAAAgJkBAAAAAAAAgJkBAAAAAAAAgJkBAAAAAAAAgBkACAAAAAAAwAwABAAAAAAAYAYAAgAAAAAAMAMAAQAAAAAAmAGAAAAAAAAAzABAAAAAAAAAZgAgABAAAIAZAAAAAAgAAMAMAAAAAAQAAGAGAAAAAAIAADADAAAAAAGAmQEAAACAAMDMAAAAAEAAYGYAAAAAAAAAYGYAAAAAAAAAYGYAAAAAAAAAYGYAAAAAAAAAYAYAAgAAAAAAMAMAAQAAAAAAmAGAAAAAAAAAzABAAAAAAAAAZgAgAAAAAAAAMwAQAAAAAACAGQAIADw8AACAGQAAAAAIAADADAAAAAAEAABgBgAAAAACAAAwAwAAAAABgCttBgAAAAACADMDAAAAAAGAmQEAAACAAMDMAAAAAAAAAMDMAAAAAAAAAMDMAAAAAAAAAMAMAAQAAAAAAHBd6ymVBQAAAAACAAAQAAAAAACAAAAABAAAAAAAIAAAAAEAAAAAAAgAAEAAAAAAAAACAAAQAAAAAAAAAAAAAAgAAAAAAAAAAAAABAAAAAAAAAAAAAACADcTAAAAAAAAAAQAAgAAAAAA8CkJAAQAAAAAACABgAAAAAAAACQAEAAAAAAAgAQAAgAAAAAAkABAAAAAAAAAEgAIAAQAACABAAAAgAAAACQAAAAAEAAAgAAAAAAAAAQAACAAAAAAAAABAAAIAAAAAABAAAAAAgAAAAAAEAAAgAAAAAAAAAAAAABAAAAAAAAAAAAAACAAAAAAAAAAAAAAEAAAAAAAAAAAgNmYczMBAAAAAADMAEAAAAAAAABmACAAAAAAAAAzABAAAAAAAIAZAAgAAAAAAMAMAAQAAAAAAGAGAAIAAAAAADADAAGAAAAAzAAAAABAAAAAZgAAAAAgAAAAMwAAAAAQAACAGQAAAAAIAMwMAAAAAAQAZgYAAAAAAgAzAwAAAAAAAAAzAwAAAAAAAAAzAwAAAAAAAAAzAwAAAAAAAAAzABAAAAAAAIAZAAgAAAAAAMAMAAQAAAAAAGAGAAIAAAAAADADAAEAAAAAAJgBgAAAAAAAAMwAQAAgAAAAMwAAAAAQAACAGQAAAAAIAADADAAAAAAEAABgBgAAAAACADMDAAAAAAGAmQEAAACAAMDMAAAAAAAAAMDMAAAAAAAAAMDMAAAAAAAAAMDMAAAAAAAAAMAMAAQAAAAAAGAGAAIAAAAAADADAAEAAAAAAJgBgAAAAAAAAMwAQAAAAAAAAGYAIAAAAAAAADMAEAAIAADADAAAAAAEAABgBgAAAAACAAAwAwAAAAABAACYAQAAAIAAoH6tp1QWAAAAAAgAAEAAAAAAAAACAAAQAAAAAACAAAAABAAAAAAAIAAAAAEAAAAAAAgAAEAAAAAAAAAAAAAAIAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgA3EwAAAAAAAAAEAAIAAAAAADApyQAEAAAAAAAgAQAAgAAAAAAkABAAAAAAAAAEgAIAAAAAABAAgABAAAAAABIACAAEAAAgAQAAAAAAgAAkAAAAABAAAAAAgAAAAAAEAAAgAAAAAAAAAQAACAAAAAAAAABAAAIAAAAAABAAAAAAgAAAAAAAAAAAAABAAAAAAAAAAAAgAAAAAAAAAAAAMwMAAAAAAAAAMwAQAAAAAAAAGYAIAAAAAAAADMAEAAAAAAAgBkACAAAAAAAwAwABAAAAAAAYAYAAgAAAAAAMAMAAYAAAADMAAAAAEAAAABmAAAAACAAAAAzAAAAABAAAIAZAAAAAAgAzAwAAAAABABmBgAAAAACADMDAAAAAAAAADMDAAAAAAAAADMDAAAAAAAAADMDAAAAAAAAADMAEAAAAAAAgBkACAAAAAAAwAwABAAAAAAAYAYAAgAAAAAAMAMAAQAAAAAAmAGAAAAAAAAAzABAACAAAAAzAAAAABAAAIAZAAAAAAgAAMAMAAAAAAQAAGAGAAAAAAIAMwMAAAAAAYCZAQAAAIAAwMwAAAAAAAAAwMwAAAAAAAAAwMwAAAAAAAAAwMwAAAAAAAAAwAwABAAAAAAAYAYAAgAAAAAAMAMAAQAAAAAAmAGAAAAAAAAAzABAAAAAAAAAZgAgAAAAAAAAMwAQAHh4AAAAMwAAAAAQAACAGQAAAAAIAADADAAAAAAEAABgBgAAAAACgFcOY+splQUAAAAAAgAAEAAAAAAAgAAAAAQAAAAAACAAAAABAAAAAAAIAABAAAAAAAAAAgAAEAAAAAAAAAAAAAAIAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgA3EwAAAAAAAAAEAAIAAAAAAPApCQAEAAAAAAAgAYAAAAAAAAAkABAAAAAAAIAEAAIAAAAAAJAAQAAAAAAAABIACAAEAAAgAQAAAIAAAAAkAAAAABAAAIAAAAAAAAAEAAAgAAAAAAAAAQAACAAAAAAAQAAAAAIAAAAAABAAAIAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgAAAAAAAAAAAAABAAAAAAAAAAAIDZmHMzAQAAAAAAzABAAAAAAAAAZgAgAAAAAAAAMwAQAAAAAACAGQAIAAAAAADADAAEAAAAAABgBgACAAAAAAAwAwABgAAAAMwAAAAAQAAAAGYAAAAAIAAAADMAAAAAEAAAgBkAAAAACADMDAAAAAAEAGYGAAAAAAIAMwMAAAAAAAAAMwMAAAAAAAAAMwMAAAAAAAAAMwMAAAAAAAAAMwAQAAAAAACAGQAIAAAAAADADAAEAAAAAABgBgACAAAAAAAwAwABAAAAAACYAYAAAAAAAADMAEAAIAAAADMAAAAAEAAAgBkAAAAACAAAwAwAAAAABAAAYAYAAAAAAgAzAwAAAAABgJkBAAAAgADAzAAAAAAAAADAzAAAAAAAAADAzAAAAAAAAADAzAAAAAAAAADADAAEAAAAAABgBgACAAAAAAAwAwABAAAAAACYAYAAAAAAAADMAEAAAAAAAABmACAAAAAAAAAzABAACAAAwAwAAAAABAAAYAYAAAAAAgAAMAMAAAAAAQAAmAEAAACAAMDMAAAAAEAAYGYAAAAAIAAwMwAAAAAAAAAwMwAAAAAAAAAwMwAAAAAAAAAwMwAAAAAAAAAwAwABAAAAAACYAYAAAAAAAADMAEAAAAAAAABmACAAAAAAAAAzABAAAAAAAIAZAAgAAAAAAMAMAAQAHh4AAMAMAAAAAAQAAGAGAAAAAAIAADADAAAAAAEAAJgBAAAAgADAlTYDAAAAAAGAmQEAAACAAMDMAAAAAEAAYGYAAAAAAAAAYGYAAAAAAAAAYGYAAAAAIEkSAACAJEkAAACSJAEAAEiSBAAAIEkSAACAJEkAAACSJAGAR5ckCQAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQAAQJIkAAAASZIAAAAkSQIAAJAkCQDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzCJOsr81rLyUL5gAAAAASUVORK5CYII=","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACnklEQVR42u3bsQ2AIBRFUTawtmEBV3Uwa2pq1oCSATSE+M9N3gIkp/ohJUmSJEmSJEmSJEmSpJg9+epmuw8AAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAA8DjGgBmAJgBYAaAGQBmAJgBYAbAgt3H+en0LgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAmAUluYAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAS7BIMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBLpC+RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALgEuwQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABAAAAgAAAQAAAIAAAEAAAzXyIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAl2CQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+DcAMADMAzAAwA8AMAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAPA4xoAZgCYhQMgSZIkSZIkSZIkSZK0dwMhabpo44Fj5wAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACnklEQVR42u3bsQ2AIBRFUTawtmEBV3Uwa2pq1oCSATSE+M9N3gIkp/ohJUmSJEmSJEmSJEmSpJg9+epmuw8AAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAA8DjGgBmAJgBYAaAGQBmAJgBYAbAgt3H+en0LgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAmAUluYAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAS7BIMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBLpC+RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALgEuwQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABAAAAgAAAQAAAIAAAEAAAzXyIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAl2CQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+DcAMADMAzAAwA8AMAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAMAAAPA4xoAZgCYhQMgSZIkSZIkSZIkSZK0dwMhabpo44Fj5wAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khatabook">
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand-wrap">
+      <div class="book-icon">📖</div>
+      <div>
+        <div class="logo" id="shopTitle">Khatabook</div>
+        <div class="tag" id="tag">د مشتریانو حساب کتاب</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="sync-badge" id="syncBadge">⏳ ...</div>
+      <button class="lang" id="lang">English</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="view active" id="home">
+    <div class="currency"><button class="active" data-cur="AFN">AFN</button><button data-cur="USD">USD</button><button data-cur="PKR">PKR</button></div>
+    <div class="hero">
+      <div class="hero-top"><b id="sumtitle">ټول پاتې حسابونه</b><small id="curName">افغانۍ</small></div>
+      <div class="hero-amount" id="totalDebt">0 AFN</div>
+      <div class="hero-bottom">
+        <div class="hero-stat"><span id="gotLabel">ترلاسه شوې پیسې</span><b id="totalGot">0</b></div>
+        <div class="hero-stat"><span id="giveLabel">پور ورکړل شوی</span><b id="totalGiven">0</b></div>
+      </div>
+    </div>
+    <div class="toolbar"><button class="add" id="add">＋ نوی مشتری اضافه کړئ</button><button class="report" id="quickReport">▤ راپور</button></div>
+    <input class="search" id="search" placeholder="🔍 د مشتری نوم یا شمېره ولټوئ">
+    <div class="tabs"><button class="active" data-filter="all" id="tabAll">ټول مشتریان</button><button data-filter="owe" id="tabOwe">پوروړي</button><button data-filter="clear" id="tabClear">تصفیه شوي</button></div>
+    <div class="listhead"><b id="listTitle">د مشتریانو لېست</b><span id="count">0 مشتریان</span></div>
+    <div id="people"></div>
+  </section>
+
+  <section class="view" id="detail">
+    <div class="print-header">
+      <h1 id="pShopName" style="margin:0;color:#075b43">My Shop</h1>
+      <p id="pShopMeta" style="margin:4px 0 0;color:#555;font-size:13px"></p>
+    </div>
+    <div class="detail-top">
+      <button class="back" id="back">← بېرته</button>
+      <div class="cust-actions">
+        <button class="icon-btn" id="editCustBtn" title="Edit">✏️</button>
+        <button class="icon-btn red" id="delCustBtn" title="Delete">🗑️</button>
+      </div>
+    </div>
+    <div class="profile"><div class="avatar" id="avatar">م</div><div><h2 id="custName"></h2><small id="custPhone"></small></div></div>
+    <div class="comm-bar">
+      <button class="comm-btn wa" id="waBtn">💬 <span id="waLabel">واټس اپ</span></button>
+      <button class="comm-btn" id="callBtn">📞 <span id="callLabel">زنګ</span></button>
+      <button class="comm-btn" id="printBtn">🖨️ <span id="printLabel">رسید / چاپ</span></button>
+    </div>
+    <div class="debtcard">
+      <small id="balanceLabel">پاتې حساب</small>
+      <strong id="custBalance">0 AFN</strong>
+      <small id="advanceHint" style="display:block;margin-top:7px;color:#78847e"></small>
+    </div>
+    <div class="detailbuttons"><button class="give" id="give">＋ پور ورکړئ</button><button class="receive" id="receive">↓ پیسې ترلاسه کړئ</button></div>
+    <div class="listhead"><b id="ledgerTitle">د حساب کتاب تاریخچه</b><span id="ledgerCurrency">AFN</span></div>
+    <div id="ledger"></div>
+  </section>
+
+  <section class="view" id="reports">
+    <div class="listhead"><b id="reportsTitle">د حساب راپور</b></div>
+    <div class="currency"><button class="active" data-cur="AFN">AFN</button><button data-cur="USD">USD</button><button data-cur="PKR">PKR</button></div>
+    <div class="panel">
+      <h3 id="reportHeading">د اسعارو لنډیز</h3>
+      <div class="stats">
+        <div class="stat"><span id="rDebt">پاتې پور</span><b id="rTotal">0</b></div>
+        <div class="stat"><span id="rGiven">ټول پور ورکړل شوی</span><b id="rGiveTotal">0</b></div>
+        <div class="stat"><span id="rReceived">ټولې ترلاسه شوې پیسې</span><b id="rReceiveTotal">0</b></div>
+        <div class="stat"><span id="rPeople">مشتریان</span><b id="rCount">0</b></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 id="syncPanelTitle">د کلاوډ سینک (Online Sync)</h3>
+      <p id="syncDesc" style="color:#78847e;font-size:13px;margin:0 0 10px">ټول هغه موبایلونه چې همدا یو کوډ (Shop ID) ولیکي، حسابونه به یې اتومات سره شریکېږي.</p>
+      <div class="field"><label id="shopCodeLabel">د دوکان کوډ (Shop ID)</label><input id="shopCodeInput" placeholder="MY-SHOP-01" style="direction:ltr;text-align:left"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="primary" id="saveSyncCode">کوډ وصل کړئ</button>
+        <button class="secondary" id="syncNowBtn">🔄 همدا اوس سینک</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 id="settingsTitle">د دوکان معلومات (Settings)</h3>
+      <div class="field"><label id="shopNameLabel">د دوکان نوم</label><input id="shopNameInput" placeholder="My Shop"></div>
+      <div class="field"><label id="shopPhoneLabel">د دوکان شمېره (اختیاري)</label><input id="shopPhoneInput" placeholder="07xxxxxxxx"></div>
+      <div class="field"><label id="shopAddressLabel">ادرس (اختیاري)</label><input id="shopAddressInput" placeholder="..."></div>
+      <button class="primary" id="saveSettings">تنظیمات خوندي کړئ</button>
+    </div>
+    <div class="panel">
+      <h3 id="backupTitle">بیک اپ او معلومات</h3>
+      <p id="backupDesc" style="color:#78847e;font-size:13px">د حسابونو کاپي په خپل موبایل کې وساتئ.</p>
+      <button class="primary" id="backup">⇩ بیک اپ ډاونلوډ</button>
+      <div style="height:9px"></div>
+      <button class="secondary" id="restore">بیک اپ بېرته راوستل</button>
+      <input type="file" id="file" accept="application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="nav active" data-view="home"><strong>⌂</strong><span id="navHome">کور</span></button>
+  <button class="nav" data-view="reports"><strong>▤</strong><span id="navReports">راپور او تنظیمات</span></button>
+  <button class="nav" id="navBackup"><strong>⇩</strong><span id="navBackupText">بیک اپ</span></button>
+</nav>
+
+<div class="modal" id="customerModal">
+  <div class="sheet">
+    <div class="sheethead"><h2 id="newTitle">نوی مشتری</h2><button class="close" data-close="customerModal">✕</button></div>
+    <div class="field"><label id="nameLabel">د مشتری نوم</label><input id="name" placeholder="د مشتری بشپړ نوم"></div>
+    <div class="field"><label id="phoneLabel">د موبایل شمېره (اختیاري)</label><input id="phone" type="tel" placeholder="07xxxxxxxx"></div>
+    <button class="primary" id="saveCustomer">ثبتول</button>
+  </div>
+</div>
+
+<div class="modal" id="txnModal">
+  <div class="sheet">
+    <div class="sheethead"><h2 id="txnHeading">معامله ثبتول</h2><button class="close" data-close="txnModal">✕</button></div>
+    <div class="field"><label id="typeLabel">د معاملې ډول</label><select id="type"><option value="credit">پور ورکړل شو</option><option value="payment">پیسې ترلاسه شوې</option></select></div>
+    <div class="field"><label id="amountLabel">اندازه</label><input id="amount" type="number" min=".01" step=".01"></div>
+    <div class="field"><label id="noteLabel">یادښت</label><input id="note" placeholder="د معاملې تفصیل (اختیاري)"></div>
+    <button class="primary" id="saveTxn">ثبتول</button>
+  </div>
+</div>
+
+<script>
+const FIREBASE_DB_URL = "https://my-shop-708-default-rtdb.firebaseio.com";
+const $=id=>document.getElementById(id);
+let raw=JSON.parse(localStorage.getItem('myshop_v5')||localStorage.getItem('myshop_v4')||localStorage.getItem('myshop_v3')||'{"customers":[],"txns":[]}');
+let db={customers:raw.customers||[],txns:raw.txns||[],shop:raw.shop||{name:'My Shop',phone:'',address:''},updatedAt:raw.updatedAt||0};
+let shopCode=localStorage.getItem('myshop_code')||'MY-SHOP-01';
+let cur='AFN',lang='ps',filter='all',current=null,editCustId=null,editTxnId=null,sse=null,pushing=false;
+
+const dict={
+ps:{tag:'د مشتریانو حساب کتاب',sumtitle:'ټول پاتې حسابونه',gotLabel:'ترلاسه شوې پیسې',giveLabel:'پور ورکړل شوی',add:'＋ نوی مشتری اضافه کړئ',quick:'▤ راپور',search:'🔍 د مشتری نوم یا شمېره ولټوئ',all:'ټول مشتریان',owe:'پوروړي',clear:'تصفیه شوي',list:'د مشتریانو لېست',back:'← بېرته',balance:'پاتې حساب (منفي = اضافه ورکړې)',advanceHint:'که حساب منفي وي، مشتری اضافه پیسې درکړې دي.',give:'＋ پور ورکړئ',receive:'↓ پیسې ترلاسه کړئ',ledger:'د حساب کتاب تاریخچه',reports:'د حساب راپور',heading:'د اسعارو لنډیز',debt:'پاتې پور',given:'ټول پور ورکړل شوی',received:'ټولې ترلاسه شوې پیسې',people:'مشتریان',backupTitle:'بیک اپ او معلومات',backupDesc:'د حسابونو کاپي په خپل موبایل کې وساتئ.',backup:'⇩ بیک اپ ډاونلوډ',restore:'بیک اپ بېرته راوستل',home:'کور',navReports:'راپورونه',navBackup:'بیک اپ',newTitle:'نوی مشتری',editTitle:'مشتری سمول',name:'د مشتری نوم',phone:'د موبایل شمېره (اختیاري)',save:'ثبتول',txn:'معامله ثبتول',editTxn:'معامله سمول',type:'د معاملې ډول',credit:'پور ورکړل شو (مشتری پوروړی شو)',payment:'پیسې ترلاسه شوې (پور کم شو)',amount:'اندازه',note:'یادښت',empty:'مشتری ونه موندل شو. نوی مشتری اضافه کړئ.',noTxn:'د دې اسعارو لپاره معامله نشته.',creditWord:'پور ورکړل شو',paymentWord:'پیسې ترلاسه شوې',invalid:'سم معلومات ولیکئ.',curNames:{AFN:'افغانۍ',USD:'امریکايي ډالر',PKR:'پاکستانۍ کلدارې'},customers:'مشتریان',advance:'اضافي ورکړې',wa:'واټس اپ',call:'زنګ',print:'رسید / چاپ',noPhone:'د دې مشتری شمېره نه ده ثبت شوې.',confirmDelCust:'آیا غواړئ دا مشتری او ټولې معاملې یې ړنګې کړئ؟',confirmDelTxn:'آیا غواړئ دا معامله ړنګه کړئ؟',settingsTitle:'د دوکان معلومات (Settings)',shopNameLabel:'د دوکان نوم',shopPhoneLabel:'د دوکان شمېره (اختیاري)',shopAddressLabel:'ادرس (اختیاري)',saveSettings:'تنظیمات خوندي کړئ',saved:'خوندي شو!',edit:'سمول',del:'ړنګول',syncPanelTitle:'د کلاوډ سینک (Online Sync)',syncDesc:'ټول هغه موبایلونه چې همدا یو کوډ (Shop ID) ولیکي، حسابونه به یې اتومات سره شریکېږي.',shopCodeLabel:'د دوکان کوډ (Shop ID)',saveSyncCode:'کوډ وصل کړئ',syncNowBtn:'🔄 همدا اوس سینک',synced:'🟢 سینک',syncing:'🟡 سینک...',offline:'🔴 آفلاین'},
+en:{tag:'Customer account book',sumtitle:'Total outstanding',gotLabel:'Payments received',giveLabel:'Credit given',add:'＋ Add new customer',quick:'▤ Reports',search:'🔍 Search name or phone',all:'All customers',owe:'Owes you',clear:'Settled',list:'Customer list',back:'← Back',balance:'Balance due (negative = advance)',advanceHint:'A negative balance means the customer has paid extra.',give:'＋ Give credit',receive:'↓ Receive payment',ledger:'Account ledger',reports:'Account report',heading:'Currency summary',debt:'Outstanding',given:'Total credit given',received:'Total payments received',people:'Customers',backupTitle:'Backup & data',backupDesc:'Keep a copy of your accounts on your phone.',backup:'⇩ Download backup',restore:'Restore backup',home:'Home',navReports:'Reports',navBackup:'Backup',newTitle:'New customer',editTitle:'Edit customer',name:'Customer name',phone:'Phone number (optional)',save:'Save',txn:'Add transaction',editTxn:'Edit transaction',type:'Transaction type',credit:'Credit given (customer owes you)',payment:'Payment received (reduces debt)',amount:'Amount',note:'Note',empty:'No customer found. Add a new customer.',noTxn:'No transactions for this currency.',creditWord:'Credit given',paymentWord:'Payment received',invalid:'Please enter valid information.',curNames:{AFN:'Afghan Afghani',USD:'US Dollar',PKR:'Pakistani Rupee'},customers:'customers',advance:'Customer advance',wa:'WhatsApp',call:'Call',print:'Print Receipt',noPhone:'No phone number saved for this customer.',confirmDelCust:'Delete this customer and all their transactions?',confirmDelTxn:'Delete this transaction?',settingsTitle:'Shop Settings',shopNameLabel:'Shop name',shopPhoneLabel:'Shop phone (optional)',shopAddressLabel:'Address (optional)',saveSettings:'Save settings',saved:'Saved!',edit:'Edit',del:'Delete',syncPanelTitle:'Cloud Sync (Multi-device)',syncDesc:'All phones using the same Shop ID will share accounts automatically.',shopCodeLabel:'Shop Code (Shop ID)',saveSyncCode:'Connect Code',syncNowBtn:'🔄 Sync Now',synced:'🟢 Synced',syncing:'🟡 Syncing...',offline:'🔴 Offline'}
+};
+
+const t=k=>dict[lang][k]||k,fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n||0);
+function setSyncStatus(state){
+  const el=$('syncBadge');
+  el.className='sync-badge '+(state==='ok'?'ok':state==='busy'?'busy':'off');
+  el.textContent=state==='ok'?t('synced'):state==='busy'?t('syncing'):t('offline');
+}
+function safeCode(c){return String(c||'MY-SHOP-01').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'-')||'MY-SHOP-01'}
+function cloudUrl(){return `${FIREBASE_DB_URL}/shops/${encodeURIComponent(safeCode(shopCode))}.json`}
+
+async function pushCloud(){
+  if(!navigator.onLine){setSyncStatus('off');return}
+  pushing=true;setSyncStatus('busy');
+  try{
+    const res=await fetch(cloudUrl(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    setSyncStatus('ok');
+  }catch(e){
+    setSyncStatus('off');
+  }finally{
+    pushing=false;
+  }
+}
+
+async function pullCloud(force){
+  if(!navigator.onLine){setSyncStatus('off');return}
+  if(pushing&&!force)return;
+  setSyncStatus('busy');
+  try{
+    const res=await fetch(cloudUrl(),{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const remote=await res.json();
+    if(remote && Array.isArray(remote.customers) && Array.isArray(remote.txns)){
+      const rTime=remote.updatedAt||0;
+      if(force || rTime>(db.updatedAt||0)){
+        db={customers:remote.customers,txns:remote.txns,shop:remote.shop||db.shop,updatedAt:rTime};
+        localStorage.setItem('myshop_v5',JSON.stringify(db));
+        render();
+      }
+    }else if(!remote && (db.customers.length||db.txns.length)){
+      await pushCloud();
+    }
+    setSyncStatus('ok');
+  }catch(e){
+    setSyncStatus('off');
+  }
+}
+
+function startRealtime(){
+  if(sse){sse.close();sse=null}
+  if(typeof EventSource!=='undefined'){
+    try{
+      sse=new EventSource(cloudUrl());
+      sse.addEventListener('put',e=>{
+        try{
+          const msg=JSON.parse(e.data);
+          if(msg && msg.path==='/' && msg.data && Array.isArray(msg.data.customers) && Array.isArray(msg.data.txns)){
+            if((msg.data.updatedAt||0)>(db.updatedAt||0)){
+              db={customers:msg.data.customers,txns:msg.data.txns,shop:msg.data.shop||db.shop,updatedAt:msg.data.updatedAt||0};
+              localStorage.setItem('myshop_v5',JSON.stringify(db));
+              render();
+            }
+          }
+          setSyncStatus('ok');
+        }catch{}
+      });
+      sse.onerror=()=>{setSyncStatus(navigator.onLine?'busy':'off')};
+    }catch{}
+  }
+  pullCloud(false);
+}
+
+function bal(id,c){return db.txns.filter(x=>x.customerId===id&&x.currency===c).reduce((s,x)=>s+(x.type==='credit'?x.amount:-x.amount),0)}
+function total(type){return db.txns.filter(x=>x.currency===cur&&x.type===type).reduce((s,x)=>s+x.amount,0)}
+function persist(){
+  db.updatedAt=Date.now();
+  localStorage.setItem('myshop_v5',JSON.stringify(db));
+  render();
+  pushCloud();
+}
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id))}
+function modal(id,on){$(id).classList.toggle('show',on)}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+function render(){
+ document.documentElement.lang=lang==='ps'?'ps':'en';document.documentElement.dir=lang==='ps'?'rtl':'ltr';
+ const shopName=(db.shop&&db.shop.name)||'My Shop';
+ $('shopTitle').textContent=shopName;document.title=shopName;
+ $('pShopName').textContent=shopName;
+ $('pShopMeta').textContent=[db.shop.address,db.shop.phone].filter(Boolean).join(' | ');
+ $('shopNameInput').value=db.shop.name||'';
+ $('shopPhoneInput').value=db.shop.phone||'';
+ $('shopAddressInput').value=db.shop.address||'';
+ $('shopCodeInput').value=shopCode;
+
+ const map={tag:'tag',sumtitle:'sumtitle',gotLabel:'gotLabel',giveLabel:'giveLabel',add:'add',quickReport:'quick',tabAll:'all',tabOwe:'owe',tabClear:'clear',listTitle:'list',back:'back',balanceLabel:'balance',give:'give',receive:'receive',ledgerTitle:'ledger',reportsTitle:'reports',reportHeading:'heading',rDebt:'debt',rGiven:'given',rReceived:'received',rPeople:'people',backupTitle:'backupTitle',backupDesc:'backupDesc',backup:'backup',restore:'restore',navHome:'home',navReports:'navReports',navBackupText:'navBackup',nameLabel:'name',phoneLabel:'phone',saveCustomer:'save',typeLabel:'type',amountLabel:'amount',noteLabel:'note',saveTxn:'save',waLabel:'wa',callLabel:'call',printLabel:'print',settingsTitle:'settingsTitle',shopNameLabel:'shopNameLabel',shopPhoneLabel:'shopPhoneLabel',shopAddressLabel:'shopAddressLabel',saveSettings:'saveSettings',syncPanelTitle:'syncPanelTitle',syncDesc:'syncDesc',shopCodeLabel:'shopCodeLabel',saveSyncCode:'saveSyncCode',syncNowBtn:'syncNowBtn'};
+ Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=t(k)});
+ $('lang').textContent=lang==='ps'?'English':'پښتو';$('search').placeholder=t('search');
+ document.querySelectorAll('.currency button').forEach(b=>b.classList.toggle('active',b.dataset.cur===cur));
+ $('curName').textContent=dict[lang].curNames[cur];
+
+ const net=total('credit')-total('payment');
+ $('totalDebt').textContent=fmt(Math.abs(net))+' '+cur;
+ $('totalDebt').style.color=net<0?'#baf2d8':'#fff';
+ $('sumtitle').textContent=net<0?(lang==='ps'?'د مشتریانو اضافه ورکړې':'Customer advances'):(lang==='ps'?'ټول پاتې حسابونه':'Total outstanding');
+ $('totalGot').textContent=fmt(total('payment'))+' '+cur;
+ $('totalGiven').textContent=fmt(total('credit'))+' '+cur;
+
+ const q=$('search').value.trim().toLowerCase();
+ let arr=db.customers.map(c=>({c,b:bal(c.id,cur)})).filter(x=>(x.c.name.toLowerCase().includes(q)||(x.c.phone||'').includes(q))&&(filter==='all'||(filter==='owe'?x.b>0:x.b<=0)));
+ $('count').textContent=arr.length+' '+t('customers');
+ $('people').innerHTML=arr.length?arr.map(({c,b})=>`<div class="person" onclick="openCustomer('${c.id}')"><div class="avatar">${esc(c.name.slice(0,1))}</div><div class="info"><b>${esc(c.name)}</b><small>${esc(c.phone||t('customers'))}</small></div><div class="amount ${b>0?'red':'green'}">${fmt(Math.abs(b))}<small>${b<0?t('advance'):cur}</small></div></div>`).join(''):`<div class="empty">${t('empty')}</div>`;
+
+ const rnet=total('credit')-total('payment');
+ $('rTotal').textContent=fmt(Math.abs(rnet))+' '+cur;
+ $('rTotal').style.color=rnet<0?'#087e5b':'#c54b45';
+ $('rGiveTotal').textContent=fmt(total('credit'))+' '+cur;
+ $('rReceiveTotal').textContent=fmt(total('payment'))+' '+cur;
+ $('rCount').textContent=db.customers.length;
+ if(current&&db.customers.some(c=>c.id===current))renderLedger();
+}
+
+window.openCustomer=id=>{current=id;renderLedger();view('detail')};
+
+function renderLedger(){
+ let c=db.customers.find(x=>x.id===current);if(!c)return;
+ $('avatar').textContent=c.name.slice(0,1);$('custName').textContent=c.name;$('custPhone').textContent=c.phone||'';
+ const cb=bal(c.id,cur);
+ $('custBalance').textContent=fmt(Math.abs(cb))+' '+cur;
+ $('custBalance').style.color=cb<0?'#087e5b':'#c54b45';
+ $('advanceHint').textContent=cb<0?(lang==='ps'?'مشتری اضافه پیسې درکړې دي.':'Customer has paid in advance.'):(lang==='ps'?'دا د مشتری پاتې پور دی.':'This is the customer outstanding debt.');
+ $('ledgerCurrency').textContent=cur;
+ let tx=db.txns.filter(x=>x.customerId===c.id&&x.currency===cur).sort((a,b)=>b.date.localeCompare(a.date));
+ $('ledger').innerHTML=tx.length?tx.map(x=>`<div class="txn">
+   <div class="txn-info">
+     <b>${x.type==='credit'?t('creditWord'):t('paymentWord')}</b>
+     <small>${new Date(x.date).toLocaleString()}${x.note?' · '+esc(x.note):''}</small>
+   </div>
+   <div class="txn-right">
+     <span class="txn-amt ${x.type==='credit'?'red':'green'}">${x.type==='credit'?'−':'+'}${fmt(x.amount)} ${cur}</span>
+     <div class="txn-tools">
+       <button onclick="openEditTxn('${x.id}')">${t('edit')}</button>
+       <button class="del" onclick="deleteTxn('${x.id}')">${t('del')}</button>
+     </div>
+   </div>
+ </div>`).join(''):`<div class="empty">${t('noTxn')}</div>`;
+}
+
+// Customer add/edit/delete
+$('add').onclick=()=>{editCustId=null;$('newTitle').textContent=t('newTitle');$('name').value='';$('phone').value='';modal('customerModal',true)};
+$('editCustBtn').onclick=()=>{
+ let c=db.customers.find(x=>x.id===current);if(!c)return;
+ editCustId=c.id;$('newTitle').textContent=t('editTitle');$('name').value=c.name;$('phone').value=c.phone||'';modal('customerModal',true);
+};
+$('saveCustomer').onclick=()=>{
+ let name=$('name').value.trim();if(!name)return alert(t('invalid'));
+ if(editCustId){
+   let c=db.customers.find(x=>x.id===editCustId);
+   if(c){c.name=name;c.phone=$('phone').value.trim();}
+ }else{
+   db.customers.push({id:crypto.randomUUID(),name,phone:$('phone').value.trim()});
+ }
+ persist();modal('customerModal',false);
+};
+$('delCustBtn').onclick=()=>{
+ if(!confirm(t('confirmDelCust')))return;
+ db.customers=db.customers.filter(x=>x.id!==current);
+ db.txns=db.txns.filter(x=>x.customerId!==current);
+ current=null;persist();view('home');
+};
+
+// Transactions add/edit/delete
+function startTxn(type){
+ editTxnId=null;$('txnHeading').textContent=t('txn');
+ $('type').innerHTML=`<option value="credit">${t('credit')}</option><option value="payment">${t('payment')}</option>`;
+ $('type').value=type;$('amount').value='';$('note').value='';modal('txnModal',true);
+}
+window.openEditTxn=id=>{
+ let x=db.txns.find(i=>i.id===id);if(!x)return;
+ editTxnId=id;$('txnHeading').textContent=t('editTxn');
+ $('type').innerHTML=`<option value="credit">${t('credit')}</option><option value="payment">${t('payment')}</option>`;
+ $('type').value=x.type;$('amount').value=x.amount;$('note').value=x.note||'';modal('txnModal',true);
+};
+window.deleteTxn=id=>{
+ if(!confirm(t('confirmDelTxn')))return;
+ db.txns=db.txns.filter(x=>x.id!==id);persist();
+};
+$('give').onclick=()=>startTxn('credit');$('receive').onclick=()=>startTxn('payment');
+$('saveTxn').onclick=()=>{
+ let amount=Number($('amount').value),type=$('type').value,note=$('note').value.trim();
+ if(!amount||amount<=0)return alert(t('invalid'));
+ if(editTxnId){
+   let x=db.txns.find(i=>i.id===editTxnId);
+   if(x){x.type=type;x.amount=amount;x.note=note;}
+ }else{
+   db.txns.push({id:crypto.randomUUID(),customerId:current,currency:cur,type,amount,note,date:new Date().toISOString()});
+ }
+ persist();modal('txnModal',false);
+};
+
+// WhatsApp / Call / Print
+$('waBtn').onclick=()=>{
+ let c=db.customers.find(x=>x.id===current);if(!c)return;
+ if(!c.phone)return alert(t('noPhone'));
+ let phone=c.phone.replace(/[^0-9]/g,'');
+ if(phone.startsWith('07'))phone='93'+phone.slice(1);
+ const cb=bal(c.id,cur),sName=(db.shop&&db.shop.name)||'My Shop';
+ let msg=lang==='ps'
+   ? `سلام ${c.name}!\nد ${sName} څخه ستاسو د حساب یادونه:\nستاسو ${cb>=0?'پاتې حساب':'اضافه پیسې'}: ${fmt(Math.abs(cb))} ${cur}`
+   : `Salam ${c.name}!\nAccount reminder from ${sName}:\nYour ${cb>=0?'outstanding balance':'advance balance'}: ${fmt(Math.abs(cb))} ${cur}`;
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+$('callBtn').onclick=()=>{
+ let c=db.customers.find(x=>x.id===current);if(!c)return;
+ if(!c.phone)return alert(t('noPhone'));
+ window.location.href=`tel:${c.phone}`;
+};
+$('printBtn').onclick=()=>window.print();
+
+// Sync & Settings
+$('saveSyncCode').onclick=()=>{
+ shopCode=safeCode($('shopCodeInput').value);
+ localStorage.setItem('myshop_code',shopCode);
+ $('shopCodeInput').value=shopCode;
+ startRealtime();
+ alert(t('saved'));
+};
+$('syncNowBtn').onclick=()=>pullCloud(true);
+$('saveSettings').onclick=()=>{
+ db.shop={name:$('shopNameInput').value.trim()||'My Shop',phone:$('shopPhoneInput').value.trim(),address:$('shopAddressInput').value.trim()};
+ persist();alert(t('saved'));
+};
+
+// General controls
+$('lang').onclick=()=>{lang=lang==='ps'?'en':'ps';render()};
+document.querySelectorAll('.currency button').forEach(b=>b.onclick=()=>{cur=b.dataset.cur;render()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('search').oninput=render;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
+$('back').onclick=()=>view('home');
+$('quickReport').onclick=()=>{view('reports');render()};
+document.querySelector('[data-view="home"]').onclick=()=>view('home');
+document.querySelector('[data-view="reports"]').onclick=()=>{view('reports');render()};
+$('navBackup').onclick=()=>{view('reports');download()};
+
+function download(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-shop-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('backup').onclick=download;$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{
+   let d=JSON.parse(await e.target.files[0].text());
+   if(!Array.isArray(d.customers)||!Array.isArray(d.txns))throw 0;
+   if(confirm(lang==='ps'?'اوسني معلومات د بیک اپ په معلوماتو بدل شي؟':'Replace current data with backup?')){
+     db={customers:d.customers,txns:d.txns,shop:d.shop||db.shop,updatedAt:Date.now()};persist();
+   }
+ }catch{alert('Invalid backup')}
+ e.target.value='';
+};
+
+window.addEventListener('online',()=>{pushCloud();startRealtime()});
+window.addEventListener('offline',()=>setSyncStatus('off'));
+setInterval(()=>{if(navigator.onLine&&!pushing)pullCloud(false)},15000);
+
+render();
+startRealtime();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const swScript = `
+    const CACHE = 'khatabook-v5';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(()=>{}));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+      self.clients.claim();
+    });
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET' || e.request.url.includes('firebaseio.com')) return;
+      e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    });
+  `;
+  const blob = new Blob([swScript], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+</script>
+</body>
+</html>
